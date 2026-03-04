@@ -1,0 +1,14 @@
+<section class="panel" [class.alerting]="isAlerting()">
+  <div class="panel-header">
+    @if (title()) {
+      <div class="header-title">
+        <ng-content select="[icon]"></ng-content>
+        <h2>{{ title() }}</h2>
+      </div>
+    }
+    <ng-content select="[header-actions]"></ng-content>
+  </div>
+  <div class="panel-content">
+    <ng-content></ng-content>
+  </div>
+</section>

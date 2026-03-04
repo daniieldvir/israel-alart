@@ -1,0 +1,42 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-main);
+  width: 120px;
+  height: 40px;
+
+  &:hover {
+    background: var(--bg-color);
+  }
+
+  &.auto {
+    color: var(--color-primary);
+    border-color: rgba(59, 130, 246, 0.2);
+    background: rgba(59, 130, 246, 0.05);
+
+    &:hover {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    &.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+  }
+
+  &.manual.active {
+    background: var(--text-main);
+    color: var(--surface-color);
+    border-color: var(--text-main);
+  }
+}

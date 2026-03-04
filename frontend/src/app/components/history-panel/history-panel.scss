@@ -1,0 +1,72 @@
+@import '../../style/shared-style.scss';
+
+.history-content {
+  padding: 0;
+  min-height: auto;
+
+  .loading-state,
+  .empty-history {
+    @include data-state;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 500px;
+    overflow-y: auto;
+
+    .history-item {
+      display: flex;
+      padding: 15px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 1.5rem;
+      transition: background 0.2s;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--bg-color);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .history-time-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 65px;
+
+        .history-time {
+          font-size: 0.95rem;
+          font-weight: 500;
+          color: var(--text-main);
+          font-variant-numeric: tabular-nums;
+          line-height: 1.2;
+        }
+
+        .history-date {
+          font-size: 0.75rem;
+          color: var(--text-muted);
+          line-height: 1.2;
+        }
+      }
+
+      .history-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        .history-title {
+          font-weight: 500;
+          color: var(--text-main);
+        }
+
+        .history-desc {
+          font-size: 0.875rem;
+          color: var(--text-muted);
+        }
+      }
+    }
+  }
+}

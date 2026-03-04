@@ -1,59 +1,149 @@
-# IsrealAlert
+## Israel Alerts – לוח התראות וסטטיסטיקות
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+אפליקציית פולסטאק שמביאה **התראות בזמן אמת** מפיקוד העורף (דרך שרת Node.js פרוקסי), שומרת **היסטוריית התראות**, ומציגה **לוח סטטיסטיקות אינטראקטיבי** ב־Angular:
 
-## Development server
+- **מפת ישראל אינטראקטיבית** עם חלוקה לאזורים.
+- **גרף שעות** (Hours chart) לניתוח התפלגות התראות לפי שעות.
+- **Top regions list** – רשימת אזורים עם מספר ההתראות הגבוה ביותר.
+- **כרטיסי סיכום** (Summary cards) למספרי מפתח.
 
-To start a local development server, run:
+הפרונט נבנה עם Angular 21, standalone components, **signals** (`input()` / `output()`) ו־**control flow חדש** (`@if`, `@for`).
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### מבנה הפרויקט
 
-## Code scaffolding
+- `backend` – שרת Node.js (Express):
+  - פרוקסי ל־Pikud HaOref (`alerts.json`).
+  - בניית **היסטוריית התראות** שנשמרת בצד השרת.
+  - REST API לצריכה ע״י ה־frontend (למשל: `/api/alerts/current`, `/api/alerts/history`).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- `frontend` – אפליקציית Angular:
+  - עמוד `statistics` המרכז מפה, גרפים ורכיבי סיכום.
+  - קומפוננטות גרפים (ApexCharts), מפה (Leaflet) ורשימות (Top regions).
+  - שירות `AlertService` לצריכת ה־API מה־backend.
 
-```bash
-ng generate component component-name
-```
+> חשוב: ההיסטוריה זמינה רק מרגע הפעלת השרת – הוא בונה אותה בזמן ריצה.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### התקנה
 
 ```bash
-ng test
+git clone <repo-url>
+cd israel-alart
+
+# התקנת תלויות backend
+cd backend
+npm install
+
+# התקנת תלויות frontend
+cd ../frontend
+npm install
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+### הרצה בסביבת פיתוח
+
+#### 1. הרצת ה־Backend
+
+מהתקייה הראשית של הפרויקט:
 
 ```bash
-ng e2e
+# דרך הסקריפט הראשי
+npm run backend:dev
+
+# או ידנית
+cd backend
+npm run dev
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+השרת יאזין כברירת מחדל על פורט `3000`:
 
-## Additional Resources
+- `http://localhost:3000/api/alerts/current`
+- `http://localhost:3000/api/alerts/history`
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+#### 2. הרצת ה־Frontend (Angular)
+
+```bash
+cd frontend
+npm start   # שקול ל: ng serve
+```
+
+הפרונט יאזין בברירת מחדל על `http://localhost:4200/`.
+
+ודא שה־backend רץ במקביל, כדי שהגרפים והמפה יקבלו נתונים.
+
+---
+
+### בניית הפרונט ל־Production
+
+```bash
+cd frontend
+npm run build   # ng build
+```
+
+הקבצים יופיעו בתיקיית `dist/`.
+
+---
+
+### טכנולוגיות עיקריות
+
+- **Frontend**:
+  - Angular 21 (standalone components).
+  - Angular signals (`input()`, `output()`).
+  - Control flow חדש (`@if`, `@for`).
+  - ApexCharts, Leaflet.
+
+- **Backend**:
+  - Node.js + Express.
+  - `node-fetch`, `csv-parse`.
+
+---
+
+### פיתוח והרחבה
+
+- ניתן להוסיף בקלות:
+  - פילטרים מתקדמים (טווחי זמן, אזורים, סוגי התראות).
+  - מדדים נוספים בכרטיסי הסיכום.
+  - סוגי ויזואליזציה נוספים (bar, heatmap וכו').
+
+מומלץ לשמור על שימוש עקבי ב־signals ו־control flow החדש בכל קומפוננטה Angular חדשה.
+
+## Israel Alerts App
+
+אפליקציית פולסטאק בסיסית שמביאה **התראות בזמן אמת** מפיקוד העורף (דרך שרת Node.js פרוקסי), ושומרת **היסטוריית התראות** כדי לאפשר צפייה בדאטה ישן. בצד הלקוח מתוכננת אפליקציית Angular מודרנית (standalone components, signals, ו־control flow חדש).
+
+### מבנה הפרויקט
+
+- `backend` – שרת Node.js (Express) שמתקשר עם `alerts.json` של פיקוד העורף:
+  - `/api/alerts/current` – התראות פעילות בזמן אמת.
+  - `/api/alerts/history` – היסטוריית התראות שנאספה מאז שהשרת רץ (נשמרת בקובץ JSON).
+- `frontend` – קוד Angular (שנוסיף בהמשך) שיצרוך את ה־API:
+  - קומפוננטה להתראות בזמן אמת.
+  - קומפוננטה להיסטוריית התראות.
+
+> שימי לב: ההיסטוריה תהיה זמינה רק מרגע הפעלת השרת, כי אנחנו בונים בעצמנו מאגר היסטורי על בסיס polling.
+
+### הרצה ראשונית (Backend)
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+השרת יאזין כברירת מחדל על פורט `3000`. נשתמש בו מאוחר יותר מאפליקציית Angular (`http://localhost:3000/api/...`).
+
+### המשך עבודה (Frontend Angular)
+
+בשלב הבא נוסיף:
+
+- קוד Angular עם:
+  - שימוש ב־signals חדשים (`input()`, `output()`).
+  - שימוש ב־`@if` / `@for` במקום `*ngIf` / `*ngFor`.
+- שירות `AlertsService` שידבר עם ה־backend.
+
+ניתן יהיה ליצור פרויקט Angular באמצעות `ng new` ולהעתיק אליו את הקוד שנוסיף בתיקיית `frontend`.
+

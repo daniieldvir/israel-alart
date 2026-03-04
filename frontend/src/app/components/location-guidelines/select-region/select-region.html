@@ -1,0 +1,10 @@
+<select
+  [ngModel]="selectedRegionId()"
+  (ngModelChange)="handleRegionChange($event)"
+  class="region-select"
+>
+  <option [ngValue]="null" disabled selected>בחר אזור מהרשימה...</option>
+  @for (region of availableRegions(); track region.id) {
+    <option [ngValue]="region.id">{{ region.name }}</option>
+  }
+</select>

@@ -1,0 +1,32 @@
+.guideline-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--bg-color);
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  animation: slideUp 0.3s ease;
+
+  .guideline-icon {
+    flex-shrink: 0;
+    color: var(--color-safe);
+    margin-top: 0.1rem;
+  }
+
+  .guideline-text {
+    h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+  }
+}

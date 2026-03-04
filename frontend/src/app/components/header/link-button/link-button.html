@@ -1,0 +1,8 @@
+<a [routerLink]="path()" routerLinkActive="active" class="nav-link">
+  <span class="icon">
+    @if (icon()) {
+      <app-svg-icon [url]="icon()!.url" [color]="icon()!.color" [size]="icon()!.size" />
+    }
+  </span>
+  <span class="text">{{ text() }}</span>
+</a>

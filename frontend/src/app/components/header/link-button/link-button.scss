@@ -1,0 +1,51 @@
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: transparent;
+  user-select: none;
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: currentColor;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text {
+    font-size: 0.95rem;
+  }
+
+  /* Hover effect with slight lift on the icon */
+  &:hover {
+    color: var(--color-primary);
+    background-color: rgba(59, 130, 246, 0.06);
+
+    .icon {
+      transform: translateY(-2px) scale(1.05);
+    }
+  }
+
+  /* Active route state */
+  &.active {
+    color: var(--color-primary);
+    background-color: rgba(59, 130, 246, 0.1);
+    font-weight: 600;
+  }
+
+  &.active:hover {
+    background-color: rgba(59, 130, 246, 0.14);
+  }
+
+  /* Click micro-animation */
+  &:active {
+    transform: scale(0.96);
+  }
+}

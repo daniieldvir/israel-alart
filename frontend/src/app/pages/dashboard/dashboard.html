@@ -1,0 +1,8 @@
+<div class="clean-dashboard">
+  <app-header />
+  <main class="dashboard-grid">
+    <app-location-guidelines />
+    <app-active-panel [activeAlerts]="activeAlerts()" [isAlerting]="isAlerting()" />
+    <app-history-panel [recentAlerts]="recentAlerts()" [historyLoading]="historyLoading()" />
+  </main>
+</div>

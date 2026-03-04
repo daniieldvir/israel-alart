@@ -1,0 +1,11 @@
+<div class="summary-card summary-card--{{ variant() }}">
+    <div class="summary-card__icon">
+      @if (icon()) {
+        <app-svg-icon [url]="icon()!.url" [color]="icon()!.color" [size]="icon()!.size" />
+      }
+    </div>
+    <div class="summary-card__info">
+      <span class="summary-card__label">{{ label() }}</span>
+      <span class="summary-card__value">{{ data() }}</span>
+    </div>
+  </div>

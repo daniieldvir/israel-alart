@@ -1,0 +1,18 @@
+<div class="modal-backdrop" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>אזורים שנגזרו מההתראה</h3>
+      <button class="close-btn" (click)="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">{{ selectedAlert()!.desc }}</p>
+      @if (selectedAlert()!.data && selectedAlert()!.data.length > 0) {
+        <div class="modal-locations">
+          @for (loc of selectedAlert()!.data; track $index) {
+            <span class="location-tag">{{ loc }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

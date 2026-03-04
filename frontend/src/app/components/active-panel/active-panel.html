@@ -1,0 +1,35 @@
+<app-panel [title]="'התרעות פעילות'" [isAlerting]="isAlerting()">
+  <div header-actions class="status-indicator" [class.danger]="isAlerting()">
+    <span class="status-dot"></span>
+    <h2 class="status-text">{{ statusText() }}</h2>
+  </div>
+
+  @if (isAlerting() && activeAlerts().length > 0) {
+    <div class="alerts-list">
+      @for (alert of activeAlerts(); track alert.id) {
+        <div class="alert-card danger-card">
+          <div class="alert-card-header">
+            <span class="alert-time">{{ alert.seenAt | date: 'HH:mm:ss' }}</span>
+          </div>
+          <h3 class="alert-title">{{ alert.title }}</h3>
+          <p class="alert-desc">{{ alert.desc }}</p>
+          @if (alert.data && alert.data.length > 0) {
+            <div class="alert-locations">
+              @for (loc of alert.data; track $index) {
+                <span class="location-tag">{{ loc }}</span>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <div class="shield-icon">
+        <app-svg-icon [url]="'assets/svg/shield.svg'" [color]="'light-gray'" [size]="'48px'" />
+      </div>
+      <h3>{{ statusText() }}</h3>
+      <p>המרחב האזרחי ללא התרעות.</p>
+    </div>
+  }
+</app-panel>

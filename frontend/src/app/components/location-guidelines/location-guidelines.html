@@ -1,0 +1,98 @@
+<section class="guidelines-panel">
+  <header class="guidelines-header">
+    <div class="header-content">
+      <div class="icon-wrapper">
+        <app-svg-icon
+          [url]="'assets/svg/location.svg'"
+          [color]="'rgb(16, 185, 129)'"
+          [size]="'20px'"
+        />
+      </div>
+      <div>
+        <h2 class="title">הנחיות התגוננות</h2>
+        @if (hasGuidelines && regionGuidelines) {
+          <div class="subtitle">
+            <p>
+              אזור: <strong>{{ regionGuidelines!.regionName }}</strong>
+            </p>
+            <p>
+              זמן הגעה למרחב מוגן:
+              <span class="time-to-shelter"
+                >{{ regionGuidelines!.timeToShelterSeconds }} שניות</span
+              >
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="location-controls">
+      @if (isGeolocationSupported()) {
+        <app-button
+          [label]="'מקום נוכחי'"
+          [class.loading]="isTryingAutoLocation()"
+          (click)="useAutoLocation()"
+        />
+      }
+      <app-button
+        [icon]="{ url: 'assets/svg/search.svg', color: 'blue', size: '16px' }"
+        [label]="'חיפוש אזור'"
+        [class.active]="manualMode()"
+        (click)="switchToManual()"
+      />
+    </div>
+  </header>
+
+  <div class="guidelines-content">
+    @if (guidelines.error(); as err) {
+      <div class="message error-message">
+        <app-svg-icon [url]="'assets/svg/error-message.svg'" [color]="'red'" [size]="'20px'" />
+        <span>{{ err }}</span>
+      </div>
+    }
+
+    <!-- Manual region selection -->
+    @if (manualMode()) {
+      <div class="manual-region-select">
+        <div class="select-wrapper">
+          <app-select-region
+            [selectedRegionId]="selectedRegionId()"
+            [availableRegions]="availableRegions()"
+            (onRegionChange)="onRegionChange($event)"
+          />
+        </div>
+      </div>
+    }
+
+    <!-- Loading state -->
+    @if (guidelines.isLoading() || isTryingAutoLocation()) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <span>טוען הנחיות...</span>
+      </div>
+    }
+
+    <!-- Guidelines list -->
+    @if (hasGuidelines && regionGuidelines && !guidelines.isLoading() && !isTryingAutoLocation()) {
+      <div class="guidelines-list">
+        @for (guideline of regionGuidelines!.guidelines; track $index) {
+          <app-guideline-card [guideline]="guideline" />
+        }
+      </div>
+      <div class="last-updated">
+        מעודכן לתאריך: {{ regionGuidelines!.updatedAt | date: 'dd/MM/yyyy HH:mm' }}
+      </div>
+    } @else if (
+      !hasGuidelines &&
+      !manualMode() &&
+      !guidelines.error() &&
+      !guidelines.isLoading() &&
+      !isTryingAutoLocation()
+    ) {
+      <div class="empty-state">
+        <app-svg-icon [url]="'assets/svg/location.svg'" [color]="'light-gray'" [size]="'48px'" />
+        <span>אנא בחר אזור כדי לצפות בהנחיות</span>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,81 @@
+<div class="statistics-page">
+  <div class="page-header">
+    <a routerLink="/" class="back-button">
+      <app-svg-icon [url]="'assets/svg/arrow.svg'" [color]="'var(--text-muted)'" [size]="'20px'" />
+      חזרה למסך הראשי
+    </a>
+  </div>
+
+  <div class="stats-summary">
+    <!-- Total Alerts -->
+  <app-summary-card
+  class="summary-card"
+  [label]="'סה״כ התראות'"
+  [data]="totalAlerts"
+  [variant]="'red'"
+  [icon]="{ url: 'assets/svg/alert.svg', color: 'var(--color-danger)', size: '22px' }">
+</app-summary-card>
+
+     <!-- Trend -->
+  <app-summary-card
+  [label]="'שינוי מאתמול'"
+  [data]="trendPercent() + '%'"
+  [icon]="trendIcon()"
+  [variant]="trendDir() === 'up' ? 'orange' : 'green'">
+</app-summary-card>
+
+<!-- Top Region -->
+<app-summary-card
+  class="summary-card"
+  [label]="'אזור פעיל ביותר'"
+  [data]="topRegion.name"
+  [variant]="'red'"
+  [icon]="{ url: 'assets/svg/location.svg', color: 'var(--color-danger)', size: '22px' }">
+</app-summary-card>
+
+<!-- Quiet Duration -->
+<app-summary-card
+  class="summary-card"
+  [label]="'שקט כבר'"
+  [data]="quietDuration"
+  [variant]="'green'"
+  [icon]="{ url: 'assets/svg/clock.svg', color: 'var(--color-green)', size: '22px' }">
+</app-summary-card>
+
+  </div>
+
+  @if (recentAlerts().length === 0) {
+
+  <!-- Empty State -->
+  <app-panel [title]="'סטטיסטיקות'">
+    <div class="stats-empty-state">
+      <div class="stats-empty-state__icon">
+      <app-svg-icon [url]="'assets/svg/empty-state.svg'" [color]="'var(--text-muted)'" [size]="'40px'" />
+      </div>
+      <h3>אין נתונים להצגה</h3>
+      <p>הנתונים יופיעו כאשר המערכת תקבל התראות</p>
+    </div>
+  </app-panel>
+
+  } @else {
+
+  <!-- Timeline Chart -->
+  <app-panel [title]="'פעילות לפי שעות'">
+   <app-hours-chart [recentAlerts]="recentAlerts()"/>
+  </app-panel>
+
+  <div class="stats-charts-row">
+    <app-panel [title]="'מפת אזורים'">
+      <app-israel-map [recentAlerts]="recentAlerts()"/>
+    </app-panel>
+
+    <app-panel [title]="'האזורים המטווחים ביותר'">
+      <div class="top-regions-list">
+        <app-top-regions-list [recentAlerts]="recentAlerts()"/>
+      </div>
+    </app-panel>
+  </div>
+
+  }
+
+</div>

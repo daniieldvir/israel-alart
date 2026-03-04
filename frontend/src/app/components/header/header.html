@@ -1,0 +1,22 @@
+<header class="app-header">
+  <div class="brand">
+    <div class="app-logo">
+      <app-svg-icon [url]="'assets/svg/alert.svg'" [color]="'red'" [size]="'24px'" />
+    </div>
+    <div class="app-title">
+      <h1>מערכת התרעות</h1>
+      <span class="subtitle">זמן אמת</span>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <app-link-button
+      [path]="'/statistics'"
+      [icon]="{ url: 'assets/svg/statistics.svg', color: 'blue', size: '20px' }"
+      [text]="'סטטיסטיקות'"
+    />
+    <div class="time-display">
+      <span>{{ currentTime() }}</span>
+    </div>
+  </div>
+</header>

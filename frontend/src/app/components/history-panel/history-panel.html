@@ -1,0 +1,37 @@
+<app-panel [title]="'התרעות אחרונות'" class="history-panel">
+  <div class="history-content">
+    @if (historyLoading()) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        טוען נתונים...
+      </div>
+    } @else {
+      <div class="history-list">
+        @for (alert of recentAlerts(); track alert.id) {
+          <div class="history-item" (click)="openModal(alert)">
+            <div class="history-time-container">
+              <div class="history-time">{{ (alert.seenAt | date: 'HH:mm') || '--:--' }}</div>
+              <div class="history-date">{{ (alert.seenAt | date: 'dd/MM/yyyy') || '--/--/----' }}</div>
+            </div>
+            <div class="history-details">
+              <div class="history-title">{{ alert.title }}</div>
+              <div class="history-desc">
+                @if (alert.data && alert.data.length > 0) {
+                  לחץ לצפייה באזורים ({{ alert.data.length }})
+                } @else {
+                  {{ alert.desc }}
+                }
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-history">אין היסטוריה זמינה</div>
+        }
+      </div>
+    }
+  </div>
+</app-panel>
+
+@if (isPopupOpen()) {
+  <app-regions-popup [selectedAlert]="selectedAlert()" [(isOpen)]="isPopupOpen" />
+}

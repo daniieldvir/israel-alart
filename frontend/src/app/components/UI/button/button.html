@@ -1,0 +1,8 @@
+<button class="button" (click)="handleClick()">
+  @if (icon()) {
+    <app-svg-icon [url]="icon()!.url" [color]="icon()!.color" [size]="icon()!.size" />
+  }
+  @if (label()) {
+    <span>{{ label() }}</span>
+  }
+</button>
